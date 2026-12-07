@@ -1,0 +1,22 @@
+{
+  "name": "H-Hunters",
+  "short_name": "H-Hunters",
+  "description": "International recruitment, real estate talent, private household staffing and consultancy.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#42101c",
+  "theme_color": "#42101c",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/brand/h-hunters-logo.png",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

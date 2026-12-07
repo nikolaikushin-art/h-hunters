@@ -1,0 +1,939 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "./components/site/hero-devices/hero-devices.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * H-Hunters — institutional professional-services design system.
+ * Editorial paper light theme, near-black institutional dark surfaces,
+ * a single restrained accent: DARK ROYAL BURGUNDY. No blue, no gold.
+ * Display type: Noto Serif Display (institutional ).
+ * Signature: burgundy topographic wave systems + architectural imagery.
+ * Never hardcode colors in components; use these tokens.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --font-display: "Noto Serif Display", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-ink-muted: var(--ink-muted);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-platinum: var(--platinum);
+  --color-burgundy: var(--burgundy);
+  --color-burgundy-light: var(--burgundy-light);
+  --color-burgundy-bright: var(--burgundy-bright);
+  --color-burgundy-foreground: var(--burgundy-foreground);
+}
+
+:root {
+  --radius: 0rem;
+
+  /* Editorial paper */
+  --background: oklch(0.986 0.002 20);
+  --foreground: oklch(0.16 0.005 20);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.16 0.005 20);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.16 0.005 20);
+  --primary: oklch(0.16 0.005 20);
+  --primary-foreground: oklch(0.99 0 0);
+
+  --secondary: oklch(0.958 0.004 20);
+  --secondary-foreground: oklch(0.16 0.005 20);
+  --muted: oklch(0.958 0.004 20);
+  --muted-foreground: oklch(0.43 0.006 20);
+  --accent: oklch(0.16 0.005 20);
+  --accent-foreground: oklch(0.99 0 0);
+
+  /* Institutional near-black dark surface (faint warm cast toward burgundy) */
+  --ink: oklch(0.155 0.01 18);
+  --ink-foreground: oklch(0.975 0.003 20);
+  --ink-muted: oklch(0.7 0.008 20);
+
+  --destructive: oklch(0.5 0.2 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.9 0.004 20);
+  --input: oklch(0.84 0.004 20);
+  --ring: oklch(0.42 0.11 14);
+
+  /* Dark royal burgundy — the sole institutional accent (~#42101C) */
+  --burgundy: oklch(0.27 0.095 14);
+  --burgundy-light: oklch(0.34 0.105 14);
+  --burgundy-bright: oklch(0.47 0.14 15);
+  --burgundy-foreground: oklch(0.98 0 0);
+
+  /* Legacy accent tokens now resolve to burgundy so every existing
+     eyebrow / rule / check across the site becomes burgundy automatically.
+     --gold      → visible burgundy on DARK surfaces
+     --gold-deep → deep burgundy on LIGHT surfaces */
+  --gold: oklch(0.5 0.145 15);
+  --gold-deep: oklch(0.3 0.1 14);
+  --platinum: oklch(0.9 0.004 20);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background-color: var(--color-burgundy);
+    color: var(--color-burgundy-foreground);
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+
+  /* Site lockup — sit in the chrome, never a framed/attached image. */
+  img.brand-logo {
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+}
+
+/*
+ * Photography — source files stay full colour.
+ * Rest: clean black-and-white. No darkening, blur, or burgundy wash.
+ * Hover / focus / active: full natural colour.
+ */
+img:not(.brand-logo):not(.no-reveal) {
+  filter: grayscale(0);
+  transform: scale(1);
+  transform-origin: center center;
+  transition:
+    filter 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+img:not(.brand-logo):not(.no-reveal):hover,
+:is(a, button, figure, .group, .reveal, .reveal-media):hover img:not(.brand-logo):not(.no-reveal),
+:is(a, button, figure, .group, .reveal, .reveal-media):focus-within img:not(.brand-logo):not(.no-reveal),
+:is(a, button, figure, .group, .reveal, .reveal-media):active img:not(.brand-logo):not(.no-reveal),
+*:has(> img:not(.brand-logo):not(.no-reveal)):hover > img:not(.brand-logo):not(.no-reveal),
+*:has(> img:not(.brand-logo):not(.no-reveal)):focus-within > img:not(.brand-logo):not(.no-reveal),
+*:has(> img:not(.brand-logo):not(.no-reveal)):active > img:not(.brand-logo):not(.no-reveal) {
+  filter: grayscale(0);
+  transform: scale(1.02);
+}
+
+.photo-veil {
+  opacity: 1;
+  pointer-events: none;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+:is(.reveal-media, figure, .reveal, .group):hover > .photo-veil,
+:is(.reveal-media, figure, .reveal, .group):focus-within > .photo-veil,
+:is(.reveal-media, figure, .reveal, .group):active > .photo-veil {
+  opacity: 0;
+}
+
+@utility on-ink {
+  --background: oklch(0.155 0.01 18);
+  --secondary: oklch(0.208 0.014 18);
+  --card: oklch(0.185 0.012 18);
+  --foreground: oklch(0.975 0.003 20);
+  --muted-foreground: oklch(0.72 0.008 20);
+  --border: oklch(1 0 0 / 0.14);
+  --burgundy: oklch(0.7 0.17 16);
+  background-color: oklch(0.155 0.01 18);
+  color: oklch(0.975 0.003 20);
+}
+
+/* Editorial readability scrim — dedicated, never removed on hover. */
+.hero-scrim {
+  background:
+    linear-gradient(
+      to right,
+      rgb(0 0 0 / 0.82) 0%,
+      rgb(0 0 0 / 0.6) 40%,
+      rgb(0 0 0 / 0.34) 68%,
+      rgb(0 0 0 / 0.18) 100%
+    ),
+    linear-gradient(to top, rgb(0 0 0 / 0.55) 0%, rgb(0 0 0 / 0.05) 48%, transparent 62%),
+    rgb(0 0 0 / 0.2);
+}
+
+.reveal-copy {
+  opacity: 0;
+  transform: translateY(0.5rem);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .reveal-copy,
+.group:focus-within .reveal-copy,
+.group:active .reveal-copy,
+figure:hover .reveal-copy,
+figure:focus-within .reveal-copy,
+.reveal:hover .reveal-copy,
+.reveal:focus-within .reveal-copy,
+.reveal-media:hover .reveal-copy,
+.reveal-media:focus-within .reveal-copy,
+a:hover .reveal-copy,
+a:focus-within .reveal-copy,
+a:active .reveal-copy {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img:not(.brand-logo) {
+    transition: none;
+    transform: none;
+  }
+  .photo-veil,
+  .reveal-copy {
+    transition: none;
+  }
+  .reveal-copy {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility surface-ink {
+  background-color: var(--color-ink);
+  color: var(--color-ink-foreground);
+}
+
+@utility paper-pinstripe {
+  background-color: var(--color-background);
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 13px,
+    oklch(0.16 0.005 20 / 0.04) 13px,
+    oklch(0.16 0.005 20 / 0.04) 14px
+  );
+}
+
+@utility glass-panel {
+  background-color: oklch(0.99 0.002 20 / 0.82);
+  backdrop-filter: blur(18px);
+}
+
+@utility eyebrow {
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+@utility eyebrow-invert {
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-burgundy-bright);
+}
+
+@utility eyebrow-gold {
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-gold-deep);
+}
+
+@utility rule-gold {
+  display: block;
+  height: 2px;
+  width: 3.5rem;
+  background-image: linear-gradient(90deg, var(--color-burgundy), var(--color-burgundy-light) 60%, transparent);
+}
+
+@utility surface-ink-gradient {
+  background-image: linear-gradient(
+    158deg,
+    oklch(0.2 0.012 16),
+    oklch(0.13 0.012 16) 58%,
+    oklch(0.17 0.02 15)
+  );
+  color: var(--color-ink-foreground);
+}
+
+@utility hover-lift {
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s ease;
+}
+
+@layer base {
+  .hover-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px -30px oklch(0.27 0.095 14 / 0.45);
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* Mobile safety net: never allow horizontal page scroll / left-right jank.
+     Root causes are fixed at the component level (min-w-0 on grid/flex cols);
+     this guarantees no residual overflow can shift the layout sideways. */
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  @keyframes riseIn {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes waveDrift {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-6%);
+    }
+  }
+
+  @keyframes heroKen {
+    from {
+      transform: scale(1.06);
+    }
+    to {
+      transform: scale(1.14);
+    }
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes barGrow {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@utility rise-in {
+  animation: riseIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Burgundy wave drift for the signature topographic line systems */
+@utility wave-drift {
+  animation: waveDrift 26s linear infinite alternate;
+}
+
+@utility hero-ken {
+  animation: heroKen 9s ease-out both;
+}
+
+@utility fade-up {
+  animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Hamburger mega-menu — full-screen panel enters from the right. */
+.mega-overlay-in,
+.mega-overlay-out {
+  will-change: transform;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mega-overlay-in {
+  transform: translateX(0);
+}
+.mega-overlay-out {
+  transform: translateX(100%);
+}
+
+@keyframes megaImgInRight {
+  from {
+    transform: translateX(22%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes megaImgInLeft {
+  from {
+    transform: translateX(-22%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes megaImgOutLeft {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-22%);
+    opacity: 0;
+  }
+}
+@keyframes megaImgOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(22%);
+    opacity: 0;
+  }
+}
+
+.mega-image-in-right {
+  animation: megaImgInRight 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.mega-image-in-left {
+  animation: megaImgInLeft 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.mega-image-out-left {
+  animation: megaImgOutLeft 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.mega-image-out-right {
+  animation: megaImgOutRight 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+
+/* ============================================================
+   Institutional section bands — NO flat generic white sections.
+   Every light section (bg-background / bg-secondary) becomes a
+   tinted editorial band. Pages already alternate between the two
+   classes, so this yields a institutional . Unlayered so it wins over Tailwind utilities.
+   Dark (surface-ink) and image (reveal-media) sections untouched.
+   ============================================================ */
+section.bg-background {
+  position: relative;
+  background:
+    radial-gradient(
+      120% 70% at 100% 0%,
+      color-mix(in oklab, var(--burgundy) 6%, transparent),
+      transparent 60%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--burgundy) 5%, var(--background)),
+      color-mix(in oklab, var(--burgundy) 6.5%, var(--background))
+    );
+}
+section.bg-secondary {
+  position: relative;
+  background:
+    radial-gradient(
+      115% 65% at 100% 0%,
+      color-mix(in oklab, var(--burgundy) 14%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(
+      90% 55% at 0% 100%,
+      color-mix(in oklab, var(--burgundy) 9%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--burgundy) 11%, var(--background)),
+      color-mix(in oklab, var(--burgundy) 6%, var(--background))
+    );
+}
+/* Hairline burgundy accent along the top edge of every light band. */
+section.bg-background::before,
+section.bg-secondary::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--burgundy) 32%, transparent) 18%,
+    color-mix(in oklab, var(--burgundy) 32%, transparent) 82%,
+    transparent
+  );
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 1;
+}
+/* Keep hairline off sections whose top is a full-bleed image/dark inset. */
+section.bg-background.overflow-hidden::before,
+section.bg-secondary.overflow-hidden::before {
+  opacity: 0.28;
+}
+
+/* Face-safe crops: cover-fit photos anchor to the upper third so heads are never cut off.
+   Inside @layer base so any explicit object-* utility still wins. */
+@layer base {
+  img.object-cover,
+  picture img.object-cover {
+    object-position: 50% 8%;
+  }
+}
+
+/* ===== Apple-inspired refinement layer ===== */
+:root {
+  --radius: 0.875rem;
+  --font-display: "Newsreader Variable", "Newsreader", "Financier Display", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Variable", "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --background: oklch(0.985 0.002 250);
+  --border: oklch(0.92 0.003 250);
+}
+body { letter-spacing: -0.005em; line-height: 1.55; }
+/* CBRE-style editorial serif for big headlines; small headings stay sans. */
+h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.018em; font-optical-sizing: auto; }
+h3, h4 { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0.02em; }
+h1 { line-height: 1.04; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+img, video { max-width: 100%; }
+.apple-header { background: color-mix(in oklab, var(--background) 78%, transparent); -webkit-backdrop-filter: saturate(180%) blur(22px); backdrop-filter: saturate(180%) blur(22px); border-bottom-color: color-mix(in oklab, var(--border) 80%, transparent); }
+/* Apple-style menu button: two hairline bars in a soft round hit area, left of the logo. */
+.apple-burger { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; height: 2.75rem; width: 2.25rem; flex-shrink: 0; border-radius: 0; border: 0; background: transparent; color: var(--foreground); cursor: pointer; transition: opacity .2s ease, transform .2s ease; }
+.apple-burger:hover { background: transparent; opacity: .65; }
+.apple-burger--on-image { width: 2.75rem; border-radius: 9999px; color: #fff; background: rgba(0,0,0,.35); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.apple-burger--on-image:hover { background: rgba(0,0,0,.5); opacity: 1; }
+@media (min-width: 768px) { .apple-burger--on-image { color: var(--foreground); background: color-mix(in oklab, var(--foreground) 6%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; } .apple-burger--on-image:hover { background: color-mix(in oklab, var(--foreground) 12%, transparent); } }
+.apple-burger:active { transform: scale(.94); }
+.apple-burger-line { display: block; height: 1.5px; width: 1.25rem; border-radius: 9999px; background: currentColor; transition: transform .32s cubic-bezier(.16,1,.3,1); }
+.apple-burger[data-open="true"] .apple-burger-line:first-child { transform: translateY(3.75px) rotate(45deg); }
+.apple-burger[data-open="true"] .apple-burger-line:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+@media (prefers-reduced-motion: reduce) { .apple-burger, .apple-burger-line { transition: none; } }
+.apple-mega { background: color-mix(in oklab, var(--background) 94%, transparent); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); animation: mega-in .07s linear; }
+@keyframes mega-in { from { opacity: .4; } to { opacity: 1; } }
+.apple-mega img { border-radius: .75rem; }
+.hh-mega-dark { --mg-fg:#fff; --mg-dim:rgba(255,255,255,.6); --mg-faint:rgba(255,255,255,.5); --mg-line:rgba(255,255,255,.15); --mg-rule:rgba(255,255,255,.25); --mg-hover:rgba(255,255,255,.07); --mg-card:rgba(255,255,255,.035); --mg-card-line:rgba(255,255,255,.1); --mg-chev:rgba(255,255,255,.68); --mg-accent:oklch(.7 .17 16); }
+.hh-mega-light { --mg-fg:var(--foreground); --mg-dim:color-mix(in oklab,var(--foreground) 60%,transparent); --mg-faint:var(--muted-foreground); --mg-line:var(--border); --mg-rule:color-mix(in oklab,var(--foreground) 22%,transparent); --mg-hover:color-mix(in oklab,var(--foreground) 6%,transparent); --mg-card:color-mix(in oklab,var(--foreground) 3.5%,transparent); --mg-card-line:color-mix(in oklab,var(--foreground) 10%,transparent); --mg-chev:var(--muted-foreground); --mg-accent:var(--burgundy); }
+.hh-mega-dark { --mg-hair:rgba(255,255,255,.14); --mg-top:rgba(255,255,255,.6); --mg-hov:#fff; }
+.hh-mega-light { --mg-hair:rgba(27,27,29,.14); --mg-top:#1b1b1d; --mg-hov:#1b1b1d; --mg-chev:#1b1b1d; --mg-accent:#1b1b1d; }
+/* Mega menu: no burgundy badge/ring on nav links. */
+.hh-nav .hh-nav-link:focus, .hh-nav .hh-nav-link:focus-visible { outline: none; box-shadow: none; }
+.apple-mega.hh-mega-light { background:#ffffff; -webkit-backdrop-filter:none; backdrop-filter:none; }
+.apple-mega.hh-mega-dark { background:#1f2024; border-top-color:rgba(255,255,255,.1); -webkit-backdrop-filter:none; backdrop-filter:none; }
+.apple-mega.hh-mega-dark a:focus-visible { outline-color:rgba(255,255,255,.7); }
+.apple-header.hh-header-dark { background:#1f2024; border-bottom-color:rgba(255,255,255,.1); -webkit-backdrop-filter:none; backdrop-filter:none; --foreground:oklch(.975 .003 20); --muted-foreground:oklch(.72 .008 20); }
+body.hh-search-open.hh-search-dark .apple-header { background:#1f2024; border-bottom-color:rgba(255,255,255,.1); -webkit-backdrop-filter:none; backdrop-filter:none; --foreground:oklch(.975 .003 20); --muted-foreground:oklch(.72 .008 20); }
+.apple-header, .apple-mega { transition: none; }
+.apple-mega a:focus-visible, .apple-header a:focus-visible, .apple-header button:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 8px; }
+.apple-mega a[class*="rounded-full"]:focus-visible { border-radius: 9999px; outline-offset: 2px; }
+.apple-mega a[class*="rounded-xl"]:focus-visible { border-radius: .75rem; outline-offset: 1px; }
+a[class*="bg-burgundy"], button[class*="bg-burgundy"], a[class*="bg-foreground"], button[class*="bg-foreground"], a[class*="border-foreground"], button[class*="border-foreground"] { border-radius: 9999px; }
+a[class*="border-white"], button[class*="border-white"] { border-radius: 9999px; }
+/* Footer CTA rows keep the pill radius; inset the content so text and arrows sit inside the curve */
+a.rule-row, button.rule-row { padding-inline: 1.75rem; }
+.eyebrow, .eyebrow-invert { letter-spacing: 0.14em; }
+.rule-gold { height: 3px; width: 2.5rem; border-radius: 9999px; }
+main section img:not(.no-reveal):not(.brand-logo):not([class*="rounded"]) { border-radius: 1.25rem; }
+[class*="border-border"][class*="bg-card"] { border-radius: 1.25rem; box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 12px 32px -18px rgb(0 0 0 / .18); }
+.apple-field { width: 100%; border-radius: .75rem; border: 1px solid var(--input); background: var(--background); padding: .8rem 1rem; font-size: 1rem; transition: box-shadow .15s, border-color .15s; }
+.apple-field:focus { outline: none; border-color: var(--burgundy-bright); box-shadow: 0 0 0 4px color-mix(in oklab, var(--burgundy-bright) 18%, transparent); }
+.apple-field[aria-invalid="true"] { border-color: var(--destructive); }
+@media (max-width: 1023px) { .photo-veil { opacity: .9; } main section { scroll-margin-top: 5rem; } }
+@media (min-width: 640px) and (max-width: 1023px) { main h1 { font-size: clamp(2.4rem, 6vw, 3.6rem) !important; } }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+/* Tablet section rhythm (768-1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  main section > div { padding-left: max(2rem, env(safe-area-inset-left)); padding-right: max(2rem, env(safe-area-inset-right)); }
+  main section [class*="py-28"] { padding-top: 5rem; padding-bottom: 5rem; }
+  main section [class*="min-h-[82vh]"], main section[class*="min-h-[82vh]"] { min-height: 60vh; }
+  main section[class*="min-h-[72vh]"] { min-height: 52vh; }
+  main h2 { font-size: clamp(2rem, 4.6vw, 2.75rem); }
+  main p { max-width: 62ch; }
+  main table { display: block; overflow-x: auto; }
+}
+@media (min-width: 640px) and (max-width: 1023px) { main [class*="grid-cols-"][class*="lg:grid-cols-12"] { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 379px) { .apple-burger { height: 2.5rem; width: 2.25rem; } .apple-burger--on-image { width: 2.5rem; } }
+
+/* Header logo: dark lockup by default, white lockup on any dark header state. */
+.apple-header .logo-on-dark { display:none; }
+.apple-header.hh-header-dark .logo-on-light,
+body.hh-search-open.hh-search-dark .apple-header .logo-on-light { display:none; }
+.apple-header.hh-header-dark .logo-on-dark,
+body.hh-search-open.hh-search-dark .apple-header .logo-on-dark { display:block; }
+
+/* Apple-style primary nav: quiet 12px links; the hovered or open link stays full strength, the rest recede. */
+.hh-nav-link { opacity: .85; transition: opacity .06s linear; }
+.hh-nav:hover .hh-nav-link { opacity: .5; }
+.hh-nav .hh-nav-link:hover, .hh-nav .hh-nav-link[aria-expanded="true"] { opacity: 1; }
+.hh-nav:has([aria-expanded="true"]) .hh-nav-link:not([aria-expanded="true"]) { opacity: .5; }
+@media (prefers-reduced-motion: reduce) { .hh-nav-link { transition: none; } }
+
+/* Mega-menu CTA (CBRE effect): at rest "—— Label"; on hover/focus the line collapses, an arrow grows in on the right and the label slides left. */
+.hh-mega-dark,.hh-mega-light{--mg-cta:var(--burgundy-bright)}
+.hh-cta-host .hh-cta{--mg-cta:var(--burgundy-bright)}
+.hh-cta__line{display:block;flex:none;height:1.5px;width:1.75rem;margin-right:.625rem;background:var(--mg-cta,currentColor);transition:width .35s cubic-bezier(.22,1,.36,1),margin-right .35s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+.hh-cta__arrow{display:block;flex:none;color:var(--mg-cta,currentColor);width:0;margin-left:0;opacity:0;overflow:hidden;line-height:0;transform:translateX(-12px);transition:width .35s cubic-bezier(.22,1,.36,1),margin-left .35s cubic-bezier(.22,1,.36,1),opacity .25s ease .05s,transform .35s cubic-bezier(.22,1,.36,1)}
+.hh-cta:hover .hh-cta__line,.hh-cta:focus-visible .hh-cta__line,.hh-cta-host:hover .hh-cta__line,.hh-cta-host:focus-visible .hh-cta__line{width:0;margin-right:0;opacity:0}
+.hh-cta:hover .hh-cta__arrow,.hh-cta:focus-visible .hh-cta__arrow,.hh-cta-host:hover .hh-cta__arrow,.hh-cta-host:focus-visible .hh-cta__arrow{width:24px;margin-left:.625rem;opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.hh-cta__line,.hh-cta__arrow{transition:none}}
+
+.hh-mega-dark{--mg-chev-dim:rgba(255,255,255,.38)}
+.hh-mega-light{--mg-chev-dim:rgba(27,27,29,.38)}
+
+/* ===== Home: institutional "old money" layer (scoped to [data-home="bcg"]) =====
+   One serif voice (Newsreader), warm ivory + deep burgundy + warm ink, hairlines, rounded corners.
+   Normalises every home-page section, whatever component renders it. */
+[data-home="bcg"] {
+  --hh-ivory: #f8f4ed;
+  --hh-ivory-2: #f1ebe1;
+  --hh-ink: #140d0e;
+  --hh-rule: color-mix(in oklab, var(--hh-ink) 16%, transparent);
+}
+/* Flat ivory bands, no tinted gradients or top hairlines */
+[data-home="bcg"] section.bg-background,
+[data-home="bcg"] section.bg-card { background: var(--hh-ivory); }
+[data-home="bcg"] section.bg-secondary,
+[data-home="bcg"] section.bg-muted { background: var(--hh-ivory-2); }
+[data-home="bcg"] section.bg-background::before,
+[data-home="bcg"] section.bg-secondary::before { display: none; }
+[data-home="bcg"] section.surface-ink { background: var(--hh-ink); }
+
+/* Typography: serif headlines, calm scale, sans only for body and labels */
+[data-home="bcg"] h1, [data-home="bcg"] h2, [data-home="bcg"] h3, [data-home="bcg"] h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+[data-home="bcg"] section h3 { line-height: 1.15; }
+[data-home="bcg"] section h2[class*="text-"] { max-width: 22ch; }
+[data-home="bcg"] section p { text-wrap: pretty; }
+[data-home="bcg"] .eyebrow, [data-home="bcg"] .eyebrow-invert, [data-home="bcg"] .eyebrow-gold {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em;
+}
+
+/* Rounded system: pill CTAs, 1.25rem cards and media, soft form controls. Nothing is square. */
+[data-home="bcg"] a.bcg-cta, [data-home="bcg"] button.bcg-cta,
+[data-home="bcg"] a[class*="bg-burgundy"], [data-home="bcg"] button[class*="bg-burgundy"],
+[data-home="bcg"] a[class*="border-foreground"], [data-home="bcg"] button[class*="border-foreground"],
+[data-home="bcg"] a[class*="border-white"], [data-home="bcg"] button[class*="border-white"],
+[data-home="bcg"] .rule-gold { border-radius: 9999px; }
+[data-home="bcg"] [class*="border-border"][class*="bg-card"] { border-radius: 1.25rem; box-shadow: none; }
+[data-home="bcg"] button[role="switch"] > span,
+[data-home="bcg"] button[role="switch"] > span > span { border-radius: 9999px; }
+[data-home="bcg"] select, [data-home="bcg"] input {
+  -webkit-appearance: none; appearance: none; box-shadow: none; background-image: none;
+}
+/* Media always follows its rounded container; explicit rounded-* utilities win. */
+[data-home="bcg"] img:not([class*="rounded"]) { border-radius: inherit; }
+[data-home="bcg"] .rule-gold { height: 1px; width: 3rem; background: var(--burgundy); }
+
+/* Consistent vertical rhythm for legacy sections */
+[data-home="bcg"] > section:not([data-opening]) { padding-block: 0; }
+[data-home="bcg"] section [class*="py-28"], [data-home="bcg"] section [class*="py-32"] {
+  padding-top: clamp(2.75rem, 4.5vw, 4rem); padding-bottom: clamp(2.75rem, 4.5vw, 4rem);
+}
+
+/* ===== One clean type system (hero font = Newsreader), BCG-clean, all pages =====
+   Headings: Newsreader regular. Body/labels: Inter. Calm scale, tight sections. */
+main h1, main h2, main h3, main h4, [data-opening] h2, [data-opening] h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+main section h2, [data-opening] h2 {
+  font-size: clamp(1.75rem, 1.25rem + 1.5vw, 2.6rem) !important;
+  line-height: 1.14 !important;
+  max-width: 34ch;
+}
+main section h3, [data-opening] h3, .bcg-card-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.15rem, 1rem + 0.45vw, 1.5rem);
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+main section p { font-size: clamp(0.95rem, 0.92rem + 0.12vw, 1.05rem); line-height: 1.6; text-wrap: pretty; }
+main section [class*="py-24"], main section [class*="py-28"], main section [class*="py-32"], main section [class*="py-20"] {
+  padding-top: clamp(2.75rem, 4.5vw, 4rem) !important;
+  padding-bottom: clamp(2.75rem, 4.5vw, 4rem) !important;
+}
+main .eyebrow, main .eyebrow-gold, main .eyebrow-invert, main p.font-label {
+  font-family: var(--font-label); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+}
+/* Hero headline: same face, calm size */
+main section.surface-ink h1 { font-size: clamp(2.25rem, 1.4rem + 3.2vw, 4.25rem) !important; line-height: 1.05; max-width: 20ch; }
+/* Rounded photo tiles + pill CTAs */
+[data-bcg="body"] section figure, [data-bcg="body"] section [class*="aspect-"] { border-radius: 1.25rem; overflow: hidden; }
+[data-bcg="body"] section figure img, [data-bcg="body"] section [class*="aspect-"] img { border-radius: inherit !important; }
+[data-bcg="body"] section a[class*="bg-burgundy"], [data-bcg="body"] section button[class*="bg-burgundy"],
+[data-bcg="body"] section a[class*="border-foreground"] { border-radius: 9999px !important; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: .75rem; }
+[data-bcg="body"] section [class*="border-border"][class*="bg-card"] { border-radius: 1.25rem; }
+
+/* Every CTA on every page is a pill. */
+.bcg-cta { border-radius: 9999px; }
+
+/* ===== Rounded theme safety net (site-wide, all pages) =====
+   Anything CTA-like, tag-like or card-like that does not set its own rounded-* utility gets the theme radius. */
+/* CTAs: padded inline links/buttons with a fill or border */
+a[class*="inline-flex"][class*="px-"][class*="py-"]:is([class*="bg-"], [class*="border"]):not([class*="rounded"]),
+a[class*="inline-block"][class*="px-"][class*="py-"]:is([class*="bg-"], [class*="border"]):not([class*="rounded"]),
+button[class*="px-"][class*="py-"]:is([class*="bg-"], [class*="border"]):not([class*="rounded"]):not([class*="w-full"]):not([role="switch"]),
+button[type="submit"]:not([class*="rounded"]) { border-radius: 9999px; }
+/* Image-corner labels and chips become floating pills */
+span[class*="absolute"][class*="px-"][class*="py-"]:is([class*="bg-"], [class*="border"]):not([class*="rounded"]) { border-radius: 9999px; }
+span[class*="absolute"][class*="px-"][class*="py-"][class*="bg-"]:is([class*="left-0"], [class*="right-0"]):not([class*="rounded"]):not([class*="inset-x-0"]):not([class*="right-0 left-0"]):not([class*="left-0 right-0"]) { margin: .75rem; }
+/* Cards, figures and media frames */
+main article, main figure { border-radius: 1.25rem; }
+main [class*="aspect-"]:not([class*="rounded"]) { border-radius: 1.25rem; overflow: hidden; }
+/* Native form controls */
+.apple-field, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([class*="rounded"]), textarea:not([class*="rounded"]), select:not([class*="rounded"]) { border-radius: .75rem; }
+
+/* Full-width dark and burgundy bands become inset rounded panels; the footer gets a rounded top. */
+:root { --band-gap: clamp(.375rem, .7vw, .625rem); --band-radius: clamp(1.5rem, 3vw, 2.25rem); }
+section.surface-ink, section.surface-ink-gradient, section[class~="bg-burgundy"],
+section[class*="bg-[#140d0e]"], section[class*="bg-[var(--burgundy)]"] {
+  margin: .5rem var(--band-gap); border-radius: var(--band-radius); overflow: hidden;
+}
+footer.surface-ink-gradient { margin: .5rem var(--band-gap) 0; border-radius: var(--band-radius) var(--band-radius) 0 0; overflow: hidden; }
+@media (max-width: 639px) { :root { --band-gap: .375rem; --band-radius: 1.5rem; } }
+
+/* Headings explicitly set to white stay white on dark and burgundy tiles. */
+main h2[class*="text-white"], main h3[class*="text-white"] { color: #fff; }
+
+/* ===== Rounded theme, all pages: hairline grids, hover polish, menus, tables ===== */
+/* Hairline grids (gap-px over a tinted background) become separated rounded cells. */
+[class*="grid"][class*="gap-px"][class*="bg-"] { gap: .875rem; background: transparent; box-shadow: none; }
+[class*="grid"][class*="gap-px"][class*="bg-"] > * { border-radius: 1.25rem; overflow: hidden; box-shadow: inset 0 0 0 1px color-mix(in oklab, currentColor 14%, transparent); }
+[class*="grid"][class*="gap-px"][class*="bg-"] > *:not([class*="bg-"]) { background-color: color-mix(in oklab, currentColor 4%, transparent); }
+/* Rounded cards that are links lift on hover (motion-safe). */
+@media (prefers-reduced-motion: no-preference) {
+  main a[class*="group"][class*="rounded-[1.25rem]"], main a[class*="group"][class*="rounded-[1.5rem]"] { transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s ease; }
+  main a[class*="group"][class*="rounded-[1.25rem]"]:hover, main a[class*="group"][class*="rounded-[1.5rem]"]:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -22px rgb(20 13 14 / .45); }
+}
+/* Light bordered cards get a soft lift so they read as panels. */
+main [class*="rounded-[1.25rem]"][class*="border-border"][class*="bg-"]:not([class*="shadow"]) { box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 14px 32px -22px rgb(0 0 0 / .22); }
+/* Menus, drawers, dialogs, popovers, tables */
+.apple-mega { border-radius: 0 0 1.5rem 1.5rem; overflow: hidden; }
+[role="dialog"]:not([class*="rounded"]), [role="menu"]:not([class*="rounded"]), [data-radix-popper-content-wrapper] > *:not([class*="rounded"]) { border-radius: 1.25rem; }
+main table { border-collapse: separate; border-spacing: 0; border-radius: 1.25rem; overflow: hidden; }
+main details { border-radius: 1.25rem; }
+main blockquote { border-radius: 1.25rem; }
+main :is(input, select, textarea)[type]:not([type="checkbox"]):not([type="radio"]) { border-radius: .75rem; }
+/* Scrollable quick-contact drawer: rounded inner edge */
+aside[class*="fixed"], div[class*="max-w-lg"][class*="overflow-y-auto"] { border-radius: 1.5rem 0 0 1.5rem; }
+
+/* Tinted light bands also become inset rounded panels (matches the dark bands). */
+main section[class*="bg-secondary"], main section[class*="bg-muted"], main section[class*="bg-[#f3eee6]"], main section[class*="bg-[#f1ebe1]"] {
+  margin: .5rem var(--band-gap); border-radius: var(--band-radius); overflow: hidden; border-width: 0;
+}
+
+/* Large screens (24-32" monitors): scale the whole layout with the viewport so sections
+   fill the screen instead of sitting in a narrow centred column. Everything is rem-based,
+   so the 100rem container grows to ~full width and type/spacing scale with it. Below
+   1600px nothing changes. Media-query breakpoints are unaffected (they use the browser default). */
+@media (min-width: 1600px) {
+  html { font-size: clamp(16px, 1vw, 30px); }
+}
+
+/* Section wrappers: align every section to the same full-width frame as the header and hero
+   (100rem, which equals the screen width on 27" monitors thanks to the root scaling above). */
+@media (min-width: 1280px) {
+  .mx-auto.max-w-6xl, .mx-auto.max-w-\[96rem\], .mx-auto.max-w-\[88rem\] { max-width: 100rem; }
+  .mx-auto.max-w-5xl { max-width: 84rem; }
+}
+@media (min-width: 1600px) {
+  .mx-auto.max-w-6xl, .mx-auto.max-w-\[96rem\], .mx-auto.max-w-\[88rem\], .mx-auto.max-w-5xl { padding-inline: clamp(1.25rem, 1.6vw, 2.5rem); }
+}
+
+/* NK&CO-structure navigation sheet, H-Hunters colours */
+.hh-sheet-sec { opacity: .65; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: opacity .15s; }
+.hh-sheet-sec:hover, .hh-sheet-sec[data-on] { opacity: 1; }
+.hh-sheet-sec[data-on] { border-bottom-color: var(--mg-accent); }
+.hh-sheet-tab { opacity: .5; padding-bottom: .5rem; border-bottom: 2px solid transparent; transition: opacity .15s; }
+.hh-sheet-tab:hover, .hh-sheet-tab[data-on] { opacity: 1; }
+.hh-sheet-tab[data-on] { border-bottom-color: var(--mg-accent); }
+.hh-sheet-all i { display: block; width: 2.6rem; height: 2px; background: var(--mg-accent); }
+.hh-sheet-row:hover .hh-sheet-arrow { transform: translateX(4px); color: var(--mg-fg); }
+.hh-sheet-arrow { transition: transform .2s, color .2s; }
+.hh-sheet-feature:hover img { opacity: .92; }
+
+
+/* Layout fixes kept on top of the original rounded theme */
+.apple-header { background: var(--background); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 1px solid var(--border); }
+.apple-header.hh-header-dark { background:#1f2024; border-bottom-color: rgba(255,255,255,.1); }
+.hh-nav-link { font-weight: 500; letter-spacing: .01em; }
+.apple-mega img, #mobile-mega-menu img { object-position: 50% 50%; }
+
+/* Subtle corner radius for the sticky header (much less than the hero bands). */
+:root { --header-radius: 1rem; }
+/* Header as a rounded panel: same side inset and corner radius as the hero bands below it,
+   so both share one left/right edge and the same gap (.5rem) between them. */
+.apple-header {
+  top: .5rem;
+  margin: .5rem var(--band-gap) 0;
+  border: 1px solid var(--border);
+  border-radius: var(--header-radius);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 14px 32px -22px rgb(0 0 0 / .22);
+}
+.apple-header.hh-header-dark,
+body.hh-search-open.hh-search-dark .apple-header { border-color: rgba(255,255,255,.1); }
+/* Page content must not show through the .5rem strip above the floating header while scrolling. */
+.apple-header::before {
+  content: ""; position: absolute; z-index: -1; left: calc(-1 * var(--band-gap)); right: calc(-1 * var(--band-gap));
+  top: -.5rem; height: .5rem; background: var(--background); pointer-events: none;
+}
+/* The mega panel opens inside the header, so it follows the header's rounded bottom. */
+.apple-mega { border-radius: 0 0 var(--header-radius) var(--header-radius); }
+
+/* Home hero headline fills the tablet width (beats the generic 640-1023px h1 clamp). */
+@media (min-width: 640px) and (max-width: 1023px) {
+  section[aria-roledescription="carousel"] h1 { font-size: clamp(2.8rem, 7.4vw, 4.6rem) !important; }
+}
+
+/* Header: dark at the top of the page, light after scrolling (Header.tsx toggles .hh-header-dark). */
+.apple-header { transition: background-color .18s ease, border-color .18s ease; }
+
+/* Mega menu overlays the page instead of growing the sticky header (hero no longer shifts down). */
+.apple-header:has(> .apple-mega) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom-color: transparent; }
+.apple-header > .apple-mega {
+  position: absolute; top: 100%; left: -1px; right: -1px; z-index: 60;
+  border-radius: 0 0 var(--header-radius) var(--header-radius);
+  border: 1px solid var(--border); border-top: 0;
+  box-shadow: 0 24px 48px -20px rgb(0 0 0 / .45);
+}
+.apple-header.hh-header-dark > .apple-mega { border-color: rgba(255,255,255,.1); }
+
+/* ===== Compact header on scroll (desktop, BCG-style) =====
+   The full bar disappears; two floating pills stay: [menu + icon] left, [Upload CV + Hire talent] right. */
+.logo-mark { display: none; }
+@media (min-width: 1024px) {
+  .apple-header[data-compact="true"] {
+    background: transparent !important; border-color: transparent !important; box-shadow: none !important;
+    -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none;
+  }
+  .apple-header[data-compact="true"]::before { display: none; }
+  .apple-header[data-compact="true"] .hh-nav,
+  .apple-header[data-compact="true"] .hh-right-icons { display: none !important; }
+  /* Both pills share one height, one radius and one inner row (2.75rem) so left and right line up
+     on the same top, bottom and centre line, with identical inset from the screen edge. */
+  .apple-header[data-compact="true"] { --pill-h: 3.5rem; --pill-pad: .5rem; --pill-inner: 2.5rem; }
+  .apple-header[data-compact="true"] .hh-left,
+  .apple-header[data-compact="true"] .hh-right {
+    pointer-events: auto; background: #fff; border-radius: 1.4rem; box-sizing: border-box; align-items: center;
+    box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 12px 32px -12px rgb(0 0 0 / .28);
+  }
+  .apple-header[data-compact="true"] .hh-left { height: var(--pill-h); padding: var(--pill-pad); border-radius: .85rem; }
+  .apple-header[data-compact="true"] .hh-right { margin-left: auto; gap: var(--pill-pad); padding: var(--pill-pad); border-radius: 1.75rem; }
+  .apple-header[data-compact="true"] .hh-right button { height: var(--pill-inner) !important; padding-inline: 1.5rem !important; font-size: .98rem !important; font-weight: 500; }
+  .apple-header[data-compact="true"] .hh-burger-left .hh-burger-svg { width: 1.75rem; height: auto; }
+  .apple-header[data-compact="true"] .hh-burger-left {
+    margin: 0; height: var(--pill-inner); width: var(--pill-inner); border-radius: .4rem; background: #f0ede8; color: #1f2024;
+  }
+  .apple-header[data-compact="true"] .hh-burger-left:hover { opacity: 1; background: #e7e3dc; }
+  /* H mark sits in its own tile: same size and corner radius as the menu tile, burgundy like Hire talent. */
+  .apple-header[data-compact="true"] .hh-left { gap: var(--pill-pad); }
+  .apple-header[data-compact="true"] [data-testid="logo-home"] {
+    margin-left: 0; width: var(--pill-inner); height: var(--pill-inner); border-radius: .4rem;
+    justify-content: center; background: var(--burgundy); transition: background-color .15s ease;
+  }
+  .apple-header[data-compact="true"] [data-testid="logo-home"]:hover { background: var(--burgundy-light); }
+  .apple-header[data-compact="true"] .brand-logo.logo-on-light,
+  .apple-header[data-compact="true"] .brand-logo.logo-on-dark { display: none !important; }
+  .apple-header[data-compact="true"] .brand-logo.logo-mark {
+    display: block; height: 1.7rem; width: auto; filter: brightness(0) invert(1);
+  }
+  .apple-header[data-compact="true"] [data-testid="logo-home"] img { height: 1.7rem; }
+}
+
+/* Desktop hamburger overlay: the close control sits exactly where the burger was, as a squarish tile. */
+.apple-burger.hh-close-tile { height: 2.5rem; width: 2.5rem; border-radius: .4rem; background: #f0ede8; color: #1f2024; }
+.apple-burger.hh-close-tile:hover { background: #e7e3dc; opacity: 1; }
+@keyframes hh-panel-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.hh-panel-in { animation: hh-panel-in .28s cubic-bezier(.16,1,.3,1); }
+@media (prefers-reduced-motion: reduce) { .hh-panel-in { animation: none; } }
+@media (min-width: 1024px) { .hh-mobile-only { display: none !important; } }
+
+
+/* Desktop hamburger: a panel that hangs from the header (like the top-nav dropdown), not a full-screen takeover. */
+@media (min-width: 1024px) {
+  .apple-header.hh-header-joined { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom-color: rgba(255,255,255,.1); box-shadow: none; }
+  .mega-overlay-in, .mega-overlay-out { transition: transform .45s cubic-bezier(.16,1,.3,1), opacity .28s ease; }
+  .mega-overlay-in { transform: none; opacity: 1; }
+  .mega-overlay-out { transform: translateY(-10px); opacity: 0; pointer-events: none; }
+}

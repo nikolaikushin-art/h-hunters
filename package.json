@@ -1,0 +1,14 @@
+{
+  "name": "h-hunters",
+  "private": true,
+  "description": "H-Hunters institutional website. Application source lives in /frontend.",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "preview": "npm --prefix frontend run preview",
+    "lint": "npm --prefix frontend run lint"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

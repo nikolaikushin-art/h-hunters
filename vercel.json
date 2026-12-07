@@ -1,0 +1,27 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm install --prefix frontend",
+  "buildCommand": "npm run build --prefix frontend",
+  "outputDirectory": "frontend/dist",
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/:path*",
+      "destination": "/spa.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/training-academy",
+      "destination": "/training-programs",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate/training-academy",
+      "destination": "/real-estate/training-programs",
+      "permanent": true
+    }
+  ]
+}

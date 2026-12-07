@@ -1,0 +1,198 @@
+{
+  "_readme": "Search phrase per photos.ts key. A value is a string, or {\"q\": \"phrase\", \"must\": [\"word\"], \"avoid\": [\"word\"]}. 'must' words have to appear in the photo's description. Keys starting with _ are ignored. Entries marked REVIEW were guessed from opaque key names - check them first.",
+  "mmK1": "professional businesswoman portrait office",
+  "mmK2": "professional businessman portrait office",
+  "mmK3": "businesswoman portrait smiling office",
+  "mmC3": "professional man portrait smiling",
+  "rsv4": "businesswoman portrait office smiling",
+  "rsv5": "professional headshot portrait",
+  "rsv11": "conference audience speaker",
+  "rsv14": "business team meeting office",
+  "auWorkshopFour": "four colleagues workshop training room",
+  "auWorkshopWomen": "women workshop training room",
+  "auWorkshopPair": "two colleagues workshop training",
+  "chipClose": "microchip circuit board close up",
+  "hrDubaiAerial": {
+    "q": "Dubai business bay aerial view",
+    "must": [
+      "dubai"
+    ]
+  },
+  "nvDubaiSkyDay": {
+    "q": "Dubai skyline daytime",
+    "must": [
+      "dubai"
+    ]
+  },
+  "nvBurjRoad": {
+    "q": "Burj Khalifa road Dubai",
+    "must": [
+      "burj"
+    ]
+  },
+  "reBurj": {
+    "q": "Burj Khalifa Dubai",
+    "must": [
+      "burj"
+    ]
+  },
+  "reSkylineDubai": {
+    "q": "Dubai skyline",
+    "must": [
+      "dubai"
+    ]
+  },
+  "nvSurgeonsLight": "surgeons operating theatre",
+  "nvCityRiverTall": "city river skyscrapers",
+  "nvSunWindowBuilding": "sunlight window office building",
+  "nvWomanLaptopServer": "woman laptop server room",
+  "hospMoroccanLobby": "moroccan style hotel lobby",
+  "hospBodrumLounge": "boutique hotel lounge mediterranean",
+  "hospLivingCheckered": "living room checkered floor",
+  "householdWineGlass": "wine glass dining table home",
+  "chauffeurAirportCrowd": "chauffeur holding sign airport arrivals",
+  "trainWorkshopSun": "training workshop sunlit room",
+  "lanyardEvent": "lanyard name badge event",
+  "deskPhone": "desk telephone office",
+  "printBranding": "printing branding stationery",
+  "europeanEmptyBoard": "empty boardroom conference table",
+  "powerLines": {
+    "q": "high voltage power lines",
+    "must": [
+      "power"
+    ]
+  },
+  "hydroDam": {
+    "q": "hydroelectric dam",
+    "must": [
+      "dam"
+    ]
+  },
+  "windFarm": {
+    "q": "wind turbines farm",
+    "must": [
+      "wind"
+    ]
+  },
+  "solarField": {
+    "q": "solar panels field",
+    "must": [
+      "solar"
+    ]
+  },
+  "suspensionBridge": {
+    "q": "suspension bridge",
+    "must": [
+      "bridge"
+    ]
+  },
+  "containerPort": {
+    "q": "shipping container port cranes",
+    "must": [
+      "container"
+    ]
+  },
+  "logReachStacker": {
+    "q": "reach stacker container yard",
+    "must": [
+      "container"
+    ]
+  },
+  "logContainersColor": {
+    "q": "colorful shipping containers",
+    "must": [
+      "container"
+    ]
+  },
+  "logForklift": {
+    "q": "warehouse forklift",
+    "must": [
+      "forklift"
+    ]
+  },
+  "berlinCivic": {
+    "q": "Berlin government building",
+    "must": [
+      "berlin"
+    ]
+  },
+  "londonStreet": {
+    "q": "London street",
+    "must": [
+      "london"
+    ]
+  },
+  "nvLondonGlassHighrise": {
+    "q": "London glass skyscraper",
+    "must": [
+      "london"
+    ]
+  },
+  "airportTerminal": {
+    "q": "airport terminal interior",
+    "must": [
+      "airport"
+    ]
+  },
+  "railStation": {
+    "q": "railway station platform",
+    "must": [
+      "station"
+    ]
+  },
+  "hospitalCorridor": {
+    "q": "hospital corridor",
+    "must": [
+      "hospital"
+    ]
+  },
+  "libraryStacks": {
+    "q": "library bookshelves",
+    "must": [
+      "librar"
+    ]
+  },
+  "lectureHall": {
+    "q": "lecture hall students",
+    "must": [
+      "lecture"
+    ]
+  },
+  "banquetHall": {
+    "q": "banquet hall tables event",
+    "must": [
+      "banquet"
+    ]
+  },
+  "resortPool": "resort swimming pool",
+  "resortOcean": "resort ocean view",
+  "reLuxuryVillaPool": "luxury villa private pool",
+  "villaExterior": "luxury villa exterior",
+  "coachingOneToOne": "coach one to one conversation office",
+  "careHands": "caregiver holding hands elderly",
+  "housekeeping": "hotel housekeeping room cleaning",
+  "hostSmiling": "smiling restaurant host welcoming guests",
+  "newsroom": "newsroom journalists desks",
+  "codeScreen": "code on computer screen",
+  "financeCharts": "finance charts screen",
+  "nvFinanceCharts2": "financial charts stock screen",
+  "nvTradingUI": "trading platform screen",
+  "dataDashboard": "data dashboard screen",
+  "networkCables": "network cables patch panel",
+  "nvCableNetwork": "network cables patch panel",
+  "steelFrame": "steel frame building construction",
+  "constructionSite": "construction site building",
+  "insuranceTower": "insurance company office tower",
+  "bankFacade": "bank building facade",
+  "civicBuilding": "civic government building columns",
+  "reHandover": "handing over house keys",
+  "reKeyHandover": "handing over house keys",
+  "nvLectern": "speaker at lectern",
+  "womanAtPodium": "woman speaking at podium",
+  "nvWomanFlipchart": "woman flipchart presentation",
+  "nvThreeMacbooks": "three laptops on table team",
+  "nvHighriseCloseup": "high rise building close up looking up",
+  "nvGlassCeilingFloors": "glass atrium office building interior looking up",
+  "heroSkyline": "city skyline",
+  "citySkylineNight": "city skyline night"
+}
